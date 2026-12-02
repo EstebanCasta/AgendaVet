@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: db_agendavetapi
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el archivo .env}
+    ports:
+      # Puerto del computador:puerto del contenedor. Evita chocar con PostgreSQL local.
+      - "5433:5432"
+    volumes:
+      - datos_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d db_agendavetapi"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el archivo .env}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/db_agendavetapi
+      SPRING_DATASOURCE_USERNAME: postgres
+      # Solo para esta base local de práctica: crea las tablas que aún no existen.
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SEGURIDAD_ADMIN_USUARIO: ${SEGURIDAD_ADMIN_USUARIO:?Define SEGURIDAD_ADMIN_USUARIO en .env}
+      SEGURIDAD_ADMIN_CLAVE: ${SEGURIDAD_ADMIN_CLAVE:?Define SEGURIDAD_ADMIN_CLAVE en .env}
+      SEGURIDAD_USUARIO: ${SEGURIDAD_USUARIO:?Define SEGURIDAD_USUARIO en .env}
+      SEGURIDAD_USUARIO_CLAVE: ${SEGURIDAD_USUARIO_CLAVE:?Define SEGURIDAD_USUARIO_CLAVE en .env}
+    ports:
+      - "8080:8080"
+
+volumes:
+  datos_postgres:
