@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Variables locales con credenciales; no se deben subir al repositorio.
+.env
