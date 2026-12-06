@@ -1,4 +1,8 @@
 package co.edu.autonoma.agendavetapi.dto;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
 import jakarta.validation.constraints.NotBlank;
@@ -7,6 +11,10 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 /** Datos que el cliente envía para crear o actualizar una mascota. */
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class MascotaRequest {
 
     @NotNull(message = "El responsable es obligatorio")
@@ -25,74 +33,5 @@ public class MascotaRequest {
     private String sexo;
     private LocalDate fechaNacimiento;
     private Boolean activa;
-
-    public MascotaRequest() {
-    }
-
-    public MascotaRequest(Integer responsableId, String nombre, String especie, String raza, String sexo, LocalDate fechaNacimiento, Boolean activa) {
-        this.responsableId = responsableId;
-        this.nombre = nombre;
-        this.especie = especie;
-        this.raza = raza;
-        this.sexo = sexo;
-        this.fechaNacimiento = fechaNacimiento;
-        this.activa = activa;
-    }
-
-    public Integer getResponsableId() {
-        return responsableId;
-    }
-
-    public void setResponsableId(Integer responsableId) {
-        this.responsableId = responsableId;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public String getEspecie() {
-        return especie;
-    }
-
-    public void setEspecie(String especie) {
-        this.especie = especie;
-    }
-
-    public String getRaza() {
-        return raza;
-    }
-
-    public void setRaza(String raza) {
-        this.raza = raza;
-    }
-
-    public String getSexo() {
-        return sexo;
-    }
-
-    public void setSexo(String sexo) {
-        this.sexo = sexo;
-    }
-
-    public LocalDate getFechaNacimiento() {
-        return fechaNacimiento;
-    }
-
-    public void setFechaNacimiento(LocalDate fechaNacimiento) {
-        this.fechaNacimiento = fechaNacimiento;
-    }
-
-    public Boolean getActiva() {
-        return activa;
-    }
-
-    public void setActiva(Boolean activa) {
-        this.activa = activa;
-    }
 
 }

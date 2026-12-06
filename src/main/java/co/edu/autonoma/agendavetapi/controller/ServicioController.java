@@ -1,4 +1,5 @@
 package co.edu.autonoma.agendavetapi.controller;
+import lombok.RequiredArgsConstructor;
 
 import java.net.URI;
 import java.util.List;
@@ -12,12 +13,9 @@ import co.edu.autonoma.agendavetapi.service.ServicioService;
 /** Recibe las solicitudes HTTP para administrar los servicios de la clínica. */
 @RestController
 @RequestMapping("/api/servicios")
+@RequiredArgsConstructor
 public class ServicioController {
     private final ServicioService servicioService;
-
-    public ServicioController(ServicioService servicioService) {
-        this.servicioService = servicioService;
-    }
 
     /** Crea un servicio y devuelve la ubicación del nuevo recurso. */
     @PostMapping

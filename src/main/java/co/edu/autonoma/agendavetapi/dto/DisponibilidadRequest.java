@@ -1,10 +1,18 @@
 package co.edu.autonoma.agendavetapi.dto;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.OffsetDateTime;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 /** Datos enviados para registrar o reemplazar un bloque de disponibilidad. */
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class DisponibilidadRequest {
 
     /** ID del profesional propietario del bloque. */
@@ -16,38 +24,5 @@ public class DisponibilidadRequest {
     private OffsetDateTime fechaInicio;
     @NotNull(message = "La fecha de fin es obligatoria")
     private OffsetDateTime fechaFin;
-
-    public DisponibilidadRequest() {
-    }
-
-    public DisponibilidadRequest(Integer profesionalId, OffsetDateTime fechaInicio, OffsetDateTime fechaFin) {
-        this.profesionalId = profesionalId;
-        this.fechaInicio = fechaInicio;
-        this.fechaFin = fechaFin;
-    }
-
-    public Integer getProfesionalId() {
-        return profesionalId;
-    }
-
-    public void setProfesionalId(Integer profesionalId) {
-        this.profesionalId = profesionalId;
-    }
-
-    public OffsetDateTime getFechaInicio() {
-        return fechaInicio;
-    }
-
-    public void setFechaInicio(OffsetDateTime fechaInicio) {
-        this.fechaInicio = fechaInicio;
-    }
-
-    public OffsetDateTime getFechaFin() {
-        return fechaFin;
-    }
-
-    public void setFechaFin(OffsetDateTime fechaFin) {
-        this.fechaFin = fechaFin;
-    }
 
 }

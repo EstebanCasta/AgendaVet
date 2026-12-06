@@ -1,4 +1,5 @@
 package co.edu.autonoma.agendavetapi.service;
+import lombok.RequiredArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,16 +17,11 @@ import co.edu.autonoma.agendavetapi.repository.ResponsableRepository;
 /** Administra mascotas y comprueba que cada una tenga un responsable existente. */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class MascotaService {
 
     private final MascotaRepository mascotaRepository;
     private final ResponsableRepository responsableRepository;
-
-    public MascotaService(MascotaRepository mascotaRepository,
-            ResponsableRepository responsableRepository) {
-        this.mascotaRepository = mascotaRepository;
-        this.responsableRepository = responsableRepository;
-    }
 
     /** Lista las mascotas, con filtro opcional por responsable. */
     @Transactional(readOnly = true)

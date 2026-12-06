@@ -1,4 +1,5 @@
 package co.edu.autonoma.agendavetapi.service;
+import lombok.RequiredArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,13 +17,10 @@ import co.edu.autonoma.agendavetapi.repository.ResponsableRepository;
 /** Administra responsables y mantiene únicos sus datos de identificación. */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ResponsableService {
 
     private final ResponsableRepository responsableRepository;
-
-    public ResponsableService(ResponsableRepository responsableRepository) {
-        this.responsableRepository = responsableRepository;
-    }
 
     /** Lista los responsables registrados y los convierte a respuestas. */
     @Transactional(readOnly = true)
