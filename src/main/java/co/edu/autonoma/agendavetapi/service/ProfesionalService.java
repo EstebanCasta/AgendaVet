@@ -1,4 +1,5 @@
 package co.edu.autonoma.agendavetapi.service;
+import lombok.RequiredArgsConstructor;
 
 import java.util.HashSet;
 import java.util.ArrayList;
@@ -19,15 +20,10 @@ import co.edu.autonoma.agendavetapi.repository.ServicioRepository;
 /** Administra profesionales y su relación con los servicios que ofrecen. */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ProfesionalService {
     private final ProfesionalRepository profesionalRepository;
     private final ServicioRepository servicioRepository;
-
-    public ProfesionalService(ProfesionalRepository profesionalRepository,
-            ServicioRepository servicioRepository) {
-        this.profesionalRepository = profesionalRepository;
-        this.servicioRepository = servicioRepository;
-    }
 
     /** Lista profesionales y permite filtrar por activo/inactivo. */
     @Transactional(readOnly = true)

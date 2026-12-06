@@ -1,4 +1,5 @@
 package co.edu.autonoma.agendavetapi.controller;
+import lombok.RequiredArgsConstructor;
 
 import java.net.URI;
 import java.time.OffsetDateTime;
@@ -13,12 +14,9 @@ import co.edu.autonoma.agendavetapi.service.DisponibilidadService;
 /** Expone las operaciones HTTP para crear y consultar horarios disponibles. */
 @RestController
 @RequestMapping("/api/disponibilidades")
+@RequiredArgsConstructor
 public class DisponibilidadController {
     private final DisponibilidadService disponibilidadService;
-
-    public DisponibilidadController(DisponibilidadService disponibilidadService) {
-        this.disponibilidadService = disponibilidadService;
-    }
 
     /** Crea un bloque de disponibilidad para un profesional. */
     @PostMapping

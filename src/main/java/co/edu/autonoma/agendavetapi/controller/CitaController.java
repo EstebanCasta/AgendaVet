@@ -1,4 +1,5 @@
 package co.edu.autonoma.agendavetapi.controller;
+import lombok.RequiredArgsConstructor;
 
 import java.net.URI;
 import java.time.OffsetDateTime;
@@ -16,12 +17,9 @@ import co.edu.autonoma.agendavetapi.service.CitaService;
 /** Recibe las solicitudes HTTP relacionadas con la agenda de citas. */
 @RestController
 @RequestMapping("/api/citas")
+@RequiredArgsConstructor
 public class CitaController {
     private final CitaService citaService;
-
-    public CitaController(CitaService citaService) {
-        this.citaService = citaService;
-    }
 
     /** Crea una cita y responde con la ruta del recurso creado. */
     @PostMapping

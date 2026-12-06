@@ -1,4 +1,5 @@
 package co.edu.autonoma.agendavetapi.controller;
+import lombok.RequiredArgsConstructor;
 
 import java.net.URI;
 import java.util.List;
@@ -12,12 +13,9 @@ import co.edu.autonoma.agendavetapi.service.ProfesionalService;
 /** Recibe las solicitudes HTTP para administrar profesionales veterinarios. */
 @RestController
 @RequestMapping("/api/profesionales")
+@RequiredArgsConstructor
 public class ProfesionalController {
     private final ProfesionalService profesionalService;
-
-    public ProfesionalController(ProfesionalService profesionalService) {
-        this.profesionalService = profesionalService;
-    }
 
     /** Crea un profesional y asocia los servicios indicados en el request. */
     @PostMapping

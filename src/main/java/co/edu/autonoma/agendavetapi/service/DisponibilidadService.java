@@ -1,4 +1,5 @@
 package co.edu.autonoma.agendavetapi.service;
+import lombok.RequiredArgsConstructor;
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -18,16 +19,11 @@ import co.edu.autonoma.agendavetapi.repository.ProfesionalRepository;
 /** Aplica las reglas de horarios disponibles y coordina su persistencia. */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class DisponibilidadService {
 
     private final DisponibilidadRepository disponibilidadRepository;
     private final ProfesionalRepository profesionalRepository;
-
-    public DisponibilidadService(DisponibilidadRepository disponibilidadRepository,
-            ProfesionalRepository profesionalRepository) {
-        this.disponibilidadRepository = disponibilidadRepository;
-        this.profesionalRepository = profesionalRepository;
-    }
 
     /** Lista disponibilidades y valida que el rango de búsqueda tenga sentido. */
     @Transactional(readOnly = true)

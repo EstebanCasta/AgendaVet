@@ -1,4 +1,5 @@
 package co.edu.autonoma.agendavetapi.service;
+import lombok.RequiredArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,12 +16,9 @@ import co.edu.autonoma.agendavetapi.repository.ServicioRepository;
 /** Administra el catálogo de servicios y evita nombres repetidos. */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ServicioService {
     private final ServicioRepository servicioRepository;
-
-    public ServicioService(ServicioRepository servicioRepository) {
-        this.servicioRepository = servicioRepository;
-    }
 
     /** Lista todos los servicios. */
     @Transactional(readOnly = true)

@@ -1,4 +1,5 @@
 package co.edu.autonoma.agendavetapi.controller;
+import lombok.RequiredArgsConstructor;
 
 import java.net.URI;
 import java.util.List;
@@ -12,12 +13,9 @@ import co.edu.autonoma.agendavetapi.service.MascotaService;
 /** Recibe las solicitudes HTTP para administrar mascotas. */
 @RestController
 @RequestMapping("/api/mascotas")
+@RequiredArgsConstructor
 public class MascotaController {
     private final MascotaService mascotaService;
-
-    public MascotaController(MascotaService mascotaService) {
-        this.mascotaService = mascotaService;
-    }
 
     /** Registra una mascota vinculada a un responsable existente. */
     @PostMapping

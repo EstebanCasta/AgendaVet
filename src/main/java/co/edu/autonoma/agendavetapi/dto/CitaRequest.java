@@ -1,4 +1,8 @@
 package co.edu.autonoma.agendavetapi.dto;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.OffsetDateTime;
 import jakarta.validation.constraints.NotNull;
@@ -6,6 +10,10 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 /** Datos que el cliente envía para crear o reprogramar una cita. */
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class CitaRequest {
 
     /** ID de la mascota que recibirá la atención. */
@@ -30,65 +38,5 @@ public class CitaRequest {
     /** Nota breve de carácter administrativo; no usar para historia clínica. */
     @Size(max = 255, message = "Las notas no pueden superar 255 caracteres")
     private String notas;
-
-    public CitaRequest() {
-    }
-
-    public CitaRequest(Integer mascotaId, Integer profesionalId, Integer servicioId, Integer disponibilidadId, OffsetDateTime fechaInicio, String notas) {
-        this.mascotaId = mascotaId;
-        this.profesionalId = profesionalId;
-        this.servicioId = servicioId;
-        this.disponibilidadId = disponibilidadId;
-        this.fechaInicio = fechaInicio;
-        this.notas = notas;
-    }
-
-    public Integer getMascotaId() {
-        return mascotaId;
-    }
-
-    public void setMascotaId(Integer mascotaId) {
-        this.mascotaId = mascotaId;
-    }
-
-    public Integer getProfesionalId() {
-        return profesionalId;
-    }
-
-    public void setProfesionalId(Integer profesionalId) {
-        this.profesionalId = profesionalId;
-    }
-
-    public Integer getServicioId() {
-        return servicioId;
-    }
-
-    public void setServicioId(Integer servicioId) {
-        this.servicioId = servicioId;
-    }
-
-    public Integer getDisponibilidadId() {
-        return disponibilidadId;
-    }
-
-    public void setDisponibilidadId(Integer disponibilidadId) {
-        this.disponibilidadId = disponibilidadId;
-    }
-
-    public OffsetDateTime getFechaInicio() {
-        return fechaInicio;
-    }
-
-    public void setFechaInicio(OffsetDateTime fechaInicio) {
-        this.fechaInicio = fechaInicio;
-    }
-
-    public String getNotas() {
-        return notas;
-    }
-
-    public void setNotas(String notas) {
-        this.notas = notas;
-    }
 
 }

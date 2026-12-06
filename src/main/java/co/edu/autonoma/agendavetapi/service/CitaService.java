@@ -1,4 +1,6 @@
 package co.edu.autonoma.agendavetapi.service;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -33,6 +35,7 @@ import co.edu.autonoma.agendavetapi.repository.ServicioRepository;
  */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class CitaService {
 
     private final CitaRepository citaRepository;
@@ -41,18 +44,6 @@ public class CitaService {
     private final ServicioRepository servicioRepository;
     private final DisponibilidadRepository disponibilidadRepository;
     private final HistorialEstadoCitaRepository historialRepository;
-
-    public CitaService(CitaRepository citaRepository, MascotaRepository mascotaRepository,
-            ProfesionalRepository profesionalRepository, ServicioRepository servicioRepository,
-            DisponibilidadRepository disponibilidadRepository,
-            HistorialEstadoCitaRepository historialRepository) {
-        this.citaRepository = citaRepository;
-        this.mascotaRepository = mascotaRepository;
-        this.profesionalRepository = profesionalRepository;
-        this.servicioRepository = servicioRepository;
-        this.disponibilidadRepository = disponibilidadRepository;
-        this.historialRepository = historialRepository;
-    }
 
     @Transactional(readOnly = true)
     public List<CitaResponse> listar(EstadoCita estado, Integer mascotaId, Integer profesionalId,
@@ -239,6 +230,8 @@ public class CitaService {
         return citaEncontrada.get();
     }
 
+    @Getter
+    @RequiredArgsConstructor
     private static class ReferenciasCita {
         // Agrupa las entidades ya buscadas y validadas para no repetir consultas al aplicar el request.
         private final MascotaEntity mascota;
@@ -246,17 +239,5 @@ public class CitaService {
         private final ServicioEntity servicio;
         private final DisponibilidadEntity disponibilidad;
 
-        public ReferenciasCita(MascotaEntity mascota, ProfesionalEntity profesional,
-                ServicioEntity servicio, DisponibilidadEntity disponibilidad) {
-            this.mascota = mascota;
-            this.profesional = profesional;
-            this.servicio = servicio;
-            this.disponibilidad = disponibilidad;
-        }
-
-        public MascotaEntity getMascota() { return mascota; }
-        public ProfesionalEntity getProfesional() { return profesional; }
-        public ServicioEntity getServicio() { return servicio; }
-        public DisponibilidadEntity getDisponibilidad() { return disponibilidad; }
     }
 }
